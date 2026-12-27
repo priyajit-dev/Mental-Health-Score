@@ -4,7 +4,7 @@ const IS_LOCAL =
   window.location.protocol === "file:";
 const LOCAL_API_URL = "http://127.0.0.1:8000/predict";
 // TODO: Replace with your deployed Render backend URL (keep the /predict path)
-const RENDER_API_URL = "https://YOUR-RENDER-SERVICE.onrender.com/predict";
+const RENDER_API_URL = "https://mental-health-score-hhgj.onrender.com/predict";
 const API_URL = IS_LOCAL ? LOCAL_API_URL : RENDER_API_URL;
 const REQUEST_TIMEOUT_MS = 90000;
 const SLOW_REQUEST_MS = 4000;
