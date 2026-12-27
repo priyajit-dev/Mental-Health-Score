@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mental Health Analyzer</title>
+  <script>
+    (() => {
+      let saved = null;
+      try {
+        saved = localStorage.getItem("theme");
+      } catch { }
+      const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : (systemDark ? "dark" : "light");
+    })();
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="bg-shapes" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="blob blob-4"></span>
+  </div>
+  <header>
+    <div>
+      <h1>Mental Health Analyzer</h1>
+      <p>AI-Powered Mental Health Score Prediction</p>
+    </div>
+    <div class="header-actions">
+      <span class="badge">Machine Learning Powered</span>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode"
+        title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+        </svg>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <form id="form" class="card" novalidate>
+      <fieldset>
+        <legend>Personal information</legend>
+        <div class="grid">
+          <div class="field"><label for="age">Age</label><input type="number" id="age" name="age" min="10" max="100"
+              step="1" placeholder="10 to 100" inputmode="decimal"><small id="age-err"></small></div>
+          <div class="field"><label for="gender">Gender</label><select id="gender" name="gender">
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select><small id="gender-err"></small></div>
+          <div class="field"><label for="country">Country</label><select id="country" name="country">
+              <option value="">Select</option>
+              <option>India</option>
+              <option>USA</option>
+              <option>Canada</option>
+              <option>Australia</option>
+              <option>UK</option>
+              <option>Germany</option>
+              <option>Mexico</option>
+              <option>Turkey</option>
+              <option>France</option>
+              <option>Other</option>
+            </select><small id="country-err"></small></div>
+          <div class="field"><label for="academic_level">Academic level</label><select id="academic_level"
+              name="academic_level">
+              <option value="">Select</option>
+              <option>High School</option>
+              <option>Undergraduate</option>
+              <option>Graduate</option>
+            </select><small id="academic_level-err"></small></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Social media usage</legend>
+        <div class="grid">
+          <div class="field"><label for="most_used_platform">Most used platform</label><select id="most_used_platform"
+              name="most_used_platform">
+              <option value="">Select</option>
+              <option>Facebook</option>
+              <option>LinkedIn</option>
+              <option>Instagram</option>
+              <option>Snapchat</option>
+              <option>Twitter</option>
+              <option>YouTube</option>
+              <option>TikTok</option>
+              <option>LINE</option>
+              <option>KakaoTalk</option>
+              <option>VKontakte</option>
+              <option>WhatsApp</option>
+              <option>WeChat</option>
+            </select><small id="most_used_platform-err"></small></div>
+          <div class="field"><label for="purpose_of_use">Purpose of use</label><select id="purpose_of_use"
+              name="purpose_of_use">
+              <option value="">Select</option>
+              <option>Networking</option>
+              <option>Education</option>
+              <option>Entertainment</option>
+              <option>News</option>
+            </select><small id="purpose_of_use-err"></small></div>
+          <div class="field"><label for="avg_daily_usage_hours">Average daily usage (hours)</label><input type="number"
+              id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="any" placeholder="0 to 24"
+              inputmode="decimal"><small id="avg_daily_usage_hours-err"></small></div>
+          <div class="field"><label for="daily_unlocks">Daily phone unlocks</label><input type="number"
+              id="daily_unlocks" name="daily_unlocks" min="0" step="1" placeholder="e.g. 80" inputmode="decimal"><small
+              id="daily_unlocks-err"></small></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Lifestyle and wellbeing</legend>
+        <div class="grid">
+          <div class="field"><label for="study_hours">Study hours per day</label><input type="number" id="study_hours"
+              name="study_hours" min="0" max="24" step="any" placeholder="0 to 24" inputmode="decimal"><small
+              id="study_hours-err"></small></div>
+          <div class="field"><label for="physical_activity_hours">Physical activity (hours)</label><input type="number"
+              id="physical_activity_hours" name="physical_activity_hours" min="0" max="24" step="any"
+              placeholder="0 to 24" inputmode="decimal"><small id="physical_activity_hours-err"></small></div>
+          <div class="field"><label for="sleep_hours_per_night">Sleep per night (hours)</label><input type="number"
+              id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="any" placeholder="0 to 24"
+              inputmode="decimal"><small id="sleep_hours_per_night-err"></small></div>
+          <div class="field"><label for="stress_level">Stress level</label><select id="stress_level"
+              name="stress_level">
+              <option value="">Select</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+              <option>Very High</option>
+            </select><small id="stress_level-err"></small></div>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button type="submit" id="submit">Predict Score</button>
+        <button type="reset" id="reset">Reset Form</button>
+      </div>
+    </form>
+    <aside class="card result" id="result" data-state="empty" aria-live="polite">
+      <h2>Prediction result</h2>
+      <div class="gauge">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" class="stop-1" />
+              <stop offset=".5" class="stop-2" />
+              <stop offset="1" class="stop-3" />
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="100" cy="100" r="84" pathLength="100" />
+          <circle class="arc" id="arc" cx="100" cy="100" r="84" pathLength="100" />
+        </svg>
+        <output id="score">–</output>
+      </div>
+      <div class="range"><span>3.6</span><span>9.4</span></div>
+      <div id="condition" class="condition" hidden>
+        <span id="condition-label" class="condition-label"></span>
+        <p id="condition-tip" class="condition-tip"></p>
+      </div>
+      <p id="message">Fill in the form and select Predict Score to see your result.</p>
+      <p class="note">The ring shows where the score falls within the model’s output range (3.6 to 9.4). This is a
+        statistical estimate, not a medical diagnosis.</p>
+    </aside>
+  </main>
+  <script src="script.js"></script>
+</body>
+
+</html>
